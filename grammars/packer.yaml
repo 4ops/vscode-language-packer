@@ -190,6 +190,21 @@ patterns:
       # - match: '\b(for_each|dynamic|iterator|labels|content)\b'
       #   captures:
       #     1: { name: keyword.control.loop.packer }
+      - name: meta.post_processor.packer
+        begin: \b(post-processor)(?:\s+)(")([^"\r\n]+)(")(?:\s+)?({)
+        beginCaptures:
+          1: { name: keyword.declaration.post-processor.packer }
+          2: { name: punctuation.definition.string.begin.packer }
+          3: { name: string.quoted.double.packer entity.name.post_processor.packer }
+          4: { name: punctuation.definition.string.end.packer }
+          5: { name: punctuation.declaration.block.begin.packer }
+        end: '}'
+        endCaptures:
+          0: { name: punctuation.declaration.block.end.packer }
+        patterns:
+          - include: '#comments'
+          - include: '#definition-right'
+
       - include: '#definition-right'
   - include: '#invalid'
 repository:
